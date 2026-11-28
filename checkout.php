@@ -148,9 +148,7 @@ if(isset($_POST['order_btn'])){
          <div class="inputBox">
             <span>payment method</span>
             <select name="method">
-               <option value="cash on delivery" selected>cash on devlivery</option>
-               <option value="credit cart">credit cart</option>
-               <option value="paypal">paypal</option>
+               <option value="cash on delivery" selected>cash on delivery</option>
             </select>
          </div>
          <div class="inputBox">

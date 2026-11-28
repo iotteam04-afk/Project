@@ -10,7 +10,7 @@ require_once __DIR__ . '/config.php';
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> Member login Page </title>
+  <title> Member Registration </title>
   <link href="css/login.css" rel="stylesheet" type="text/css">
 
 
@@ -38,7 +38,7 @@ require_once __DIR__ . '/config.php';
 
       <input type="password" name="password" placeholder="Password" required id="password">
 
-      <input type="submit" value="Login" id="submit" name="enter" onclick="validate()" /><br>
+      <input type="submit" value="Register" id="submit" name="enter" /><br>
 
       <a href="member_login.php" style="font-size: 20px;">Go to login</a>
     </form>

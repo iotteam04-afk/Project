@@ -68,7 +68,6 @@ include 'wishlist_cart.php';
       <div class="name"><?= e($fetch_products['details']) ?></div>
       
       <input type="submit" value="add to cart" class="btn" name="add_to_cart">
-      <input type="button" value="Buy Now" href="checkout.php?id=<?= $fetch_products['id'];?>" class="btn">
    </form>
    <?php
       }

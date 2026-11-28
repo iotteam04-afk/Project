@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-
 <?php
 
 require_once __DIR__ . '/config.php';
@@ -18,39 +15,21 @@ if (isset($_SESSION['user_id'])) {
 
 ?>
 
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home</title>
   <link href="css/home.css" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="dashboard/vendor/fontawesome-free/css/all.min.css">
 </head>
 
 <body>
 
-  <header id="header">
-    <nav class="topnav">
-      <ul>
-        <li> <a href="home.php">Home</a> </li>
-      </ul>
-      <ul class="name">
-        <li>
-          <div class="dd">
-            <button class="dropbtn">Instruments
-              <i class="fa fa-caret-down"></i>
-            </button>
-            <div class="ddc">
-              <a href="category.php?category=Guitar">Guitars</a>
-              <a href="category.php?category=Violin">Violins</a>
-              <a href="category.php?category=Percussion">Percussion</a>
-            </div>
-          </div>
-        </li>
-        <li> <a href="member_login.php">Member Login</a> </li>
-        <li> <a href="cart.php">Cart</a> </li>
-      </ul>
-    </nav>
-  </header>
+  <?php include 'header/header.php'; ?>
 
   <br>
 
