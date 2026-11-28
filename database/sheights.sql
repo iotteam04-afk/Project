@@ -39,22 +39,8 @@ CREATE TABLE `admins` (
 --
 
 INSERT INTO `admins` (`id`, `username`, `email`, `password`) VALUES
-(1, 'hello', 'j@g.com', 'def'),
-(2, 'admin2', 'admin2@f.com', '123'),
-(3, 'admin2', 'admin2@h.com', '123'),
-(12, 'divya', 'd@d.com', 'd'),
-(13, 's', 's@s.com', 'a'),
-(14, '', '', ''),
-(15, 'r', 'r@d.c', 'd'),
-(16, 'd', 'dd@d.c', 'dd'),
-(17, 'admin4', 'admin4@f.com', 'admin4'),
-(18, '', '', ''),
-(19, 'she', 'd@f.com', 'ad'),
-(20, 'jy', 'jy@j.c', 'd'),
-(21, 'a', 'a@s.cm', 'a@s.cm'),
-(22, 'a', 'a@d.com', 'dd'),
-(23, 'debi', 'debi@g.com', 'debi'),
-(24, '', '', '');
+(1, 'admin', 'admin@example.com', '$2y$10$iHATpQVx2zGiqtm6ofgB/ONlpS7m4uCi4qW9Kiur4mf41bifRz1f.'),
+(2, 'staff', 'staff@example.com', '$2y$10$7gxqdLdADxAVwP4uHMEhGe74KpMoSIiwBrwAMvdFda3GGW1o87Iru');
 
 -- --------------------------------------------------------
 
@@ -76,10 +62,6 @@ CREATE TABLE `cart` (
 -- Dumping data for table `cart`
 --
 
-INSERT INTO `cart` (`id`, `user_id`, `pid`, `name`, `price`, `quantity`, `image`) VALUES
-(10, 'ummu@u.c', 9, 'fut', 889, 1, 'ARCTIC.jpg'),
-(11, 'ummu@u.c', 10, 'Xjerto', 22000, 1, 'Bongo.jpg');
-
 -- --------------------------------------------------------
 
 --
@@ -98,8 +80,9 @@ CREATE TABLE `data` (
 --
 
 INSERT INTO `data` (`id`, `email`, `password`, `username`) VALUES
-(138, 'm@m.m', 'm', 'mama'),
-(139, 'ummu@u.c', 'u', 'ummu');
+(1, 'murtaza@example.com', '$2y$10$tA2jdCzYQ1WG6bupMDXeluAQZMTRhrMkQlfYpBiWm1iUsHBGvGzme', 'murtaza'),
+(2, 'indhuja@example.com', '$2y$10$NncLRPxWfvi4y/pSbKuJx.K0KFwhL/a3m6HSaGQbwwg.jwsSiBlca', 'indhuja'),
+(3, 'sanjana@example.com', '$2y$10$ME7wTX.N0dAZsyltphCohuJhBv1xYgR.4CVaYpdsTqZYVKhwvEbOK', 'sanjana');
 
 -- --------------------------------------------------------
 
@@ -133,11 +116,14 @@ CREATE TABLE `order_items` (
 --
 
 INSERT INTO `order` (`id`, `name`, `number`, `email`, `method`, `address`, `total_products`, `total_price`, `payment_status`, `user_id`) VALUES
-(20, 'Siddhartha Maurya', '5151515225', 'siddhartha9869@outlook.com', 'cash on delivery', 'Mumbai', '2', '22889', 'Pending', 'ummu@u.c'),
-(23, 'Siddhartha Maurya', '5741441754', 'siddhartha9869@outlook.com', 'cash on delivery', 'Mumbai', '1', '889', 'Pending', 'ummu@u.c');
+(1, 'Siddhartha Maurya', '5151515225', 'siddhartha9869@outlook.com', 'cash on delivery', 'Mumbai', '1', '22889', 'Pending', '1'),
+(2, 'Siddhartha Maurya', '5741441754', 'siddhartha9869@outlook.com', 'cash on delivery', 'Mumbai', '3', '889', 'Pending', '2');
 
 -- --------------------------------------------------------
-
+INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `name`, `quantity`, `price`) VALUES
+(1, 1, 1, 'Fender Squier Stratocaster', 1, 18500.00),
+(2, 2, 9, 'Wooden Cajon', 1, 7500.00),
+(3, 2, 12, 'Tambourine', 2, 899.00);
 --
 -- Table structure for table `products`
 --
@@ -156,8 +142,18 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `details`, `price`, `category`, `image`) VALUES
-(9, 'fut', 'r6d54s64ghd5rftgy4exc5rfvtbyuhni', 889, 'violin', 'ARCTIC.jpg'),
-(10, 'Xjerto', 'here', 22000, 'percussion', 'Bongo.jpg');
+(1, 'Fender Squier Stratocaster', 'Classic electric guitar with three single-coil pickups and a maple neck.', 18500, 'guitar', 'FenderSquier.jpg'),
+(2, 'Yamaha Pacifica 012', 'Beginner-friendly electric guitar with HSS pickups and a 5-way switch.', 16990, 'guitar', 'YamahaPACIFICA012.jpg'),
+(3, 'Ibanez GRG170DX', 'Fast-neck electric guitar for rock and metal with HSH pickups.', 21500, 'guitar', 'IBANEZGRG170D.jpg'),
+(4, 'Yamaha FSX80C', 'Electro-acoustic guitar with cutaway and built-in tuner.', 13990, 'guitar', 'FSX80C.jpg'),
+(5, 'Cecilio CVNAE-330', 'Full-size 4/4 acoustic-electric violin with case, bow and rosin.', 12500, 'violin', 'Cecilio44CVNAE-330SR.jpg'),
+(6, 'Yinfente Electric Violin', 'Solid-body electric violin with headphone output.', 15800, 'violin', 'YinfenteelectricViolin.jpg'),
+(7, 'Vivaldi Student Violin', '4/4 student violin with bow, rosin and soft case.', 6600, 'violin', 'Vivaldi.jpg'),
+(8, 'Old German Style Violin', 'Hand-finished maple violin with antique varnish.', 24000, 'violin', 'Oldgerman.jpg'),
+(9, 'Wooden Cajon', 'Box drum with adjustable snare wires and a birch front plate.', 7500, 'percussion', 'Cajon.jpg'),
+(10, 'Djembe 12 inch', 'Hand-carved djembe with goatskin head.', 5900, 'percussion', 'Djembe.jpg'),
+(11, 'Bongo Pair', 'Pair of 7 and 8 inch bongos with tuning hardware.', 4200, 'percussion', 'Bongo.jpg'),
+(12, 'Tambourine', 'Double-row jingle tambourine with wooden frame.', 899, 'percussion', 'tambourine.jpg');
 
 --
 -- Indexes for dumped tables
@@ -203,33 +199,33 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `cart`
 --
 ALTER TABLE `cart`
-  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- AUTO_INCREMENT for table `data`
 --
 ALTER TABLE `data`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=140;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `order`
 --
 ALTER TABLE `order`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
   
 ALTER TABLE `order_items`
-  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+  MODIFY `id` int(255) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(100) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
