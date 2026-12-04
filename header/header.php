@@ -20,6 +20,8 @@
         <li> <a href="products.php">Shop Now</a> </li>
         <?php if(isset($_SESSION['user_id'])): ?>
           <li> Hi, <?= e($_SESSION['username'] ?? '') ?> </li>
+          <li> <a href="my_orders.php">My Orders</a> </li>
+          <li> <a href="account.php">My Account</a> </li>
           <li><form action="member_logout.php" method="post" class="nav-logout"><button type="submit">Logout</button></form></li>
           <?php else: ?>
           <li> <a href="member_login.php">Member Login</a> </li>
