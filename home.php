@@ -30,7 +30,7 @@ if (isset($_SESSION['user_id'])) {
 <body>
 
   <?php include 'header/header.php'; ?>
-
+<p class="promo">New here? Use code <b>WELCOME500</b> for ₹500 off your first order.</p>
   <br>
 
   <div class="slideshow-container">

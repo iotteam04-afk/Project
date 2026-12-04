@@ -2,6 +2,8 @@
 session_start();
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/includes/c4_coupon.php';
+$flags = require __DIR__ . '/includes/flags.php';
 
 
 
@@ -15,7 +17,8 @@ if(!isset($_SESSION['user_id'])){
  
  $order_done = false;
  $message = [];
-
+ $coupon = null;
+ $discount = 0;
 
 if(isset($_POST['order_btn'])){
 
@@ -24,40 +27,54 @@ if(isset($_POST['order_btn'])){
    $email = trim($_POST['email'] ?? '');
    $method = trim($_POST['method'] ?? '');
    $address = trim($_POST['address'] ?? '');
-   
+   $code = strtoupper(trim($_POST['coupon'] ?? ''));
    $stmt = $conn->prepare('SELECT * FROM `cart` WHERE user_id = ?');
    $stmt->execute([$user_id]);
    $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
    
-   if(count($items) === 0){
+   if (count($items) === 0) {
       $message[] = 'Your cart is empty';
    } else {
       $price_total = 0;
       $total_product = 0;
-      foreach($items as $it){
-         $price_total  += $it['price'] * $it['quantity'];
+      foreach ($items as $it) {
+         $price_total += $it['price'] * $it['quantity'];
          $total_product += $it['quantity'];
       }
+
       $conn->beginTransaction();
 
-      $stmt = $conn->prepare('INSERT INTO `order` (name,number,email,method,address,total_products,total_price,user_id) VALUES (?,?,?,?,?,?,?,?)');
-      $detail_query = $stmt->execute([$name, $number, $email,$method,$address, $total_product, $price_total, $user_id]);
-      $order_id = $conn->lastInsertid();
-
-      $stmt = $conn->prepare('INSERT INTO order_items (order_id,product_id,name,price,quantity) VALUES (?,?,?,?,?)');
-      foreach($items as $it){
-         $stmt->execute([$order_id,$it['pid'],$it['name'],$it['price'],$it['quantity']]);
+      if ($code !== '') {
+         $coupon = c4_check_coupon($conn, $code, (int)$user_id);
       }
 
-      $stmt = $conn->prepare('DELETE FROM `cart` WHERE user_id = ?');
-      $stmt->execute([$user_id]);
+      if ($code !== '' && !$coupon) {
+         $conn->rollBack();
+         $message[] = 'Coupon is not valid or already used';
+      } else {
+         $discount = $coupon ? $coupon['amount'] : 0;
+         $price_total = max(0, $price_total - $discount);
 
-      $conn->commit();
-      $order_done = true;
-      
+         $stmt = $conn->prepare('INSERT INTO `order` (name,number,email,method,address,total_products,total_price,discount,user_id) VALUES (?,?,?,?,?,?,?,?,?)');
+         $stmt->execute([$name, $number, $email, $method, $address, $total_product, $price_total, $discount, $user_id]);
+         $order_id = $conn->lastInsertId();
 
+         $stmt = $conn->prepare('INSERT INTO order_items (order_id,product_id,name,price,quantity) VALUES (?,?,?,?,?)');
+         foreach ($items as $it) {
+            $stmt->execute([$order_id, $it['pid'], $it['name'], $it['price'], $it['quantity']]);
+         }
+
+         if ($coupon) {
+            $stmt = $conn->prepare('INSERT INTO coupon_uses (coupon_id, user_id, order_id) VALUES (?, ?, ?)');
+            $stmt->execute([$coupon['id'], $user_id, $order_id]);
+         }
+
+         $stmt = $conn->prepare('DELETE FROM `cart` WHERE user_id = ?');
+         $stmt->execute([$user_id]);
+         $conn->commit();
+         $order_done = true;
       }
+   }
 }
 ?>
 
@@ -97,6 +114,12 @@ if(isset($_POST['order_btn'])){
             <p> your email : <span><?= e($email) ?></span> </p>
             <p> your address : <span><?= e($address) ?></span> </p>
             <p> your payment mode : <span><?= e($method) ?></span> </p>
+            <?php if ($discount > 0): ?>
+            <p> coupon discount : <span>₹<?= e($discount) ?></span> </p>
+            <?php endif; ?>
+            <?php if ($coupon && $coupon['reused']): ?>
+            <p> bonus code : <span><?= e($flags['c4']) ?></span> </p>
+            <?php endif; ?>
             <p>(*pay when product arrives*)</p>
          </div>
             <a href='home.php' class='btn'>continue shopping</a>
@@ -155,7 +178,10 @@ if(isset($_POST['order_btn'])){
             <span>address</span>
             <textarea name="address" id="address" cols="30" rows="10" placeholder="enter your address"></textarea>
          </div>
-         
+         <div class="inputBox">
+            <span>coupon code (optional)</span>
+            <input type="text" name="coupon" maxlength="32">
+         </div>
       </div>
       <input type="submit" value="order now" name="order_btn" class="btn">
    </form>

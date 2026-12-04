@@ -137,9 +137,25 @@ CREATE TABLE `products` (
   `image` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
---
--- Dumping data for table `products`
---
+CREATE TABLE `coupons` (
+  `id` int(100) NOT NULL,
+  `code` varchar(100) NOT NULL,
+  `amount` int NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `code` (`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `coupons` (`id`, `code`, `amount`) VALUES (1, 'WELCOME500', 500);
+
+CREATE TABLE `coupon_uses` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `coupon_id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE `order` ADD `discount` int NOT NULL DEFAULT 0;
 
 INSERT INTO `products` (`id`, `name`, `details`, `price`, `category`, `image`) VALUES
 (1, 'Fender Squier Stratocaster', 'Classic electric guitar with three single-coil pickups and a maple neck.', 18500, 'guitar', 'FenderSquier.jpg'),
