@@ -160,6 +160,10 @@ if (isset($_SESSION['user_id'])) {
       Please explore our online music store to view what makes us grow and fullfill your needs in music.
     </div>
 
+    <div class="about-page">
+      Questions about an order? Contact our staff: staff@example.com
+    </div>
+
   </div>
 
 
