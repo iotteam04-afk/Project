@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/includes/c2_quantity.php';
 
 
 session_start();
@@ -13,8 +14,11 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
     
 if (isset($_POST['update_qty'])){
-    $stmt = $conn->prepare("UPDATE cart SET quantity = ? WHERE id = ? AND user_id = ?");
-    $stmt->execute([(int)$_POST['qty'],(int)$_POST['cart_id'], $user_id]);
+    $qty = c2_quantity((int)($_POST['qty'] ?? 1));
+    if ($qty !== null) {
+        $stmt = $conn->prepare("UPDATE cart SET quantity = ? WHERE id = ? AND user_id = ?");
+        $stmt->execute([$qty, (int)$_POST['cart_id'], $user_id]);
+    }
     header('Location: cart.php');
     exit;
 }

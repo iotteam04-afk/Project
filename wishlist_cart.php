@@ -1,8 +1,8 @@
 <?php
 
+require_once __DIR__ . '/includes/c1_price.php';
+require_once __DIR__ . '/includes/c2_quantity.php';
 
-
- 
 if(isset($_POST['add_to_cart'])){
 
    if($user_id === '') {
@@ -10,27 +10,42 @@ if(isset($_POST['add_to_cart'])){
       exit;
    }
       $pid = (int)($_POST['pid'] ?? 0);
-      $name = trim($_POST['name'] ?? '');
-      $price = (int)($_POST['price'] ?? 0);
-      $image = basename(trim($_POST['image'] ?? ''));
-      $qty = (int)($_POST['qty'] ?? 1);
+      $posted_price = (int)($_POST['price'] ?? 0);
+      $posted_qty = (int)($_POST['qty'] ?? 1);
 
-      $check_cart_numbers = $conn->prepare("SELECT * FROM `cart` WHERE pid = ? AND user_id = ?");
-      $check_cart_numbers->execute([$pid, $user_id]);
+      $select_product = $conn->prepare("SELECT name, price, image FROM `products` WHERE id = ?");
+      $select_product->execute([$pid]);
+      $product = $select_product->fetch(PDO::FETCH_ASSOC);
 
-      if($check_cart_numbers->rowCount() > 0){
-         $message[] = 'already added to cart!';
+      $qty = c2_quantity($posted_qty);
+
+      if(!$product){
+         $message[] = 'product not found!';
+      }elseif($qty === null){
+         $message[] = 'quantity must be between 1 and 99!';
       }else{
+         $price = c1_item_price((int)$product['price'], $posted_price);
 
+         $check_cart_numbers = $conn->prepare("SELECT * FROM `cart` WHERE pid = ? AND user_id = ?");
+         $check_cart_numbers->execute([$pid, $user_id]);
 
-         $insert_cart = $conn->prepare("INSERT INTO `cart`(user_id, pid, name, price, quantity, image) VALUES(?,?,?,?,?,?)");
-         $insert_cart->execute([$user_id, $pid, $name, $price, $qty, $image]);
-         $message[] = 'added to cart!';
-         
+         if($check_cart_numbers->rowCount() > 0){
+            $message[] = 'already added to cart!';
+         }else{
+            $insert_cart = $conn->prepare("INSERT INTO `cart`(user_id, pid, name, price, quantity, image) VALUES(?,?,?,?,?,?)");
+            $insert_cart->execute([$user_id, $pid, $product['name'], $price, $qty, $product['image']]);
+            $message[] = 'added to cart!';
+
+            $flags = require __DIR__ . '/includes/flags.php';
+            if($price < (int)$product['price']){
+               $message[] = 'bonus code: ' . $flags['c1'];
+            }
+            if($qty < 1){
+               $message[] = 'bonus code: ' . $flags['c2'];
+            }
+         }
       }
 
    }
-
-
 
 ?>
