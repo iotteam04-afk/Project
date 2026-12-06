@@ -26,16 +26,16 @@ if($order){
     <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<?phph include 'header/header.php'; ?>
-<main style="max-width:900px;margin;40px auto;padding:0 20px;">
+<?php include 'header/header.php'; ?>
+<main style="max-width:900px;margin:40px auto;padding:0 20px;">
 <?php if(!$order): ?>
     <h1>Order not found</h1>
     <p><a href="my_orders.php">Back to my orders</a></p>
 <?php else: ?>
-    <h1>Order #<?= e($order['id'])?></h1>
-    <p>Name: <?e($order['name']) ?></p>
-    <p>Address: <?e($order['address']) ?></p>
-    <p>Name: <?e($order['payment_status']) ?></p>
+    <h1>Order #<?=e($order['id'])?></h1>
+    <p>Name: <?=e($order['name']) ?></p>
+    <p>Address: <?=e($order['address']) ?></p>
+    <p>Name: <?=e($order['payment_status']) ?></p>
 
     <table border="1" cellpadding="10" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:15px;">
             <tr><th>Product</th></th>Quantity</th><th>Price</th></tr>

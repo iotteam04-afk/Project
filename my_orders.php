@@ -7,7 +7,7 @@ if(!isset($_SESSION['user_id'])){
     exit;
 }
 $user_id=$_SESSION['user_id=?'];
-$stmt=$conn->prepare('SELECT id,total_products,total_price,payment_status FROM 'order' WHERE user_id=? ORDER BY id DESC');
+$stmt=$conn->prepare("SELECT id,total_products,total_price,payment_status FROM 'order' WHERE user_id=? ORDER BY id DESC");
 $stmt->execute([$user_id]);
 $orders=$stmt->fetch(PDO::FETCH_ASSOC);
 ?>
@@ -20,8 +20,8 @@ $orders=$stmt->fetch(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<?phph include 'header/header.php'; ?>
-<main style="max-width:900px;margin;40px auto;padding:0 20px;">
+<?php include 'header/header.php'; ?>
+<main style="max-width:900px;margin:40px auto;padding:0 20px;">
     <h1>My Orders</h1>
     <?php if(!$orders): ?>
         <p>You have no orders yet.</p>
