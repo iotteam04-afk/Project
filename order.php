@@ -24,10 +24,14 @@ if($order){
     <meta charset="UTF-8">
     <title>Order details</title>
     <link rel="stylesheet" href="css/home.css">
+    <style>
+        #header{top:0; left:0;}
+        body{padding-top:110px;}
+    </style>
 </head>
 <body>
 <?php include 'header/header.php'; ?>
-<main style="max-width:900px;margin:40px auto;padding:0 20px;">
+<main style="max-width:900px;margin:0 auto 40px;padding:0 20px;">
 <?php if(!$order): ?>
     <h1>Order not found</h1>
     <p><a href="my_orders.php">Back to my orders</a></p>
@@ -37,8 +41,8 @@ if($order){
     <p>Address: <?=e($order['address']) ?></p>
     <p>Name: <?=e($order['payment_status']) ?></p>
 
-    <table border="1" cellpadding="10" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:15px;">
-            <tr><th>Product</th></th>Quantity</th><th>Price</th></tr>
+    <table border="1" cellpadding="10" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:20px;">
+            <tr><th>Product</th><th>Quantity</th><th>Price</th></tr>
             <?php foreach ($items as $item): ?>
                 <tr>
                     <td><?= e($item['name']) ?></td>

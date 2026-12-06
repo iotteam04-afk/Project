@@ -20,10 +20,14 @@ $account=$stmt->fetch(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <title>My Account</title>
     <link rel="stylesheet" href="css/home.css">
+    <style>
+        #header{top:0; left:0;}
+        body{padding-top:110px;}
+    </style>
 </head>
 <body>
 <?php include 'header/header.php'; ?>
-<main style="max-width:100px;margin:0px auto;padding:0 20px;">
+<main style="max-width:700px;margin:0 auto 40px;padding:0 20px;">
     <h1>My Account</h1>
 
     <?php if(!$account): ?>
