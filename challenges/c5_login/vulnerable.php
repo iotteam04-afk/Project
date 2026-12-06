@@ -1,8 +1,8 @@
 <?php
 
-function c5_member_login(PDO $conn,string $email,string $password): ? array
+function c5_member_login(PDO $conn,string $email,string $password): ?array
 {
-    $sql="SELECT id,username,passwword FROM data WHEE email= '" . $email ."'";
+    $sql="SELECT id,username,password FROM data WHERE email= '" . $email ."'";
 
     try{
         $row=$conn->query($sql)->fetch(PDO::FETCH_ASSOC);

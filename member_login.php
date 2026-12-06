@@ -59,7 +59,7 @@ require_once __DIR__ . '/includes/c5_login.php';
 
         <p type="text_em" style="color: white;font-size: 24px;">Email Id</p>
 
-        <input type="email" name="email" placeholder="Enter your Email" required>
+        <input type="text" name="email" placeholder="Enter your Email" required>
 
         <p type="text_pa" style="color: white;font-size: 24px;">Password</p>
 
