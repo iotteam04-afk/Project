@@ -2,11 +2,7 @@
   session_start();
 
 require_once __DIR__ . '/config.php';
-
-  
-
-
-  
+require_once __DIR__ . '/includes/c5_login.php';
 
   if(isset($_SESSION['user_id'])){
      $user_id = $_SESSION['user_id'];
@@ -19,14 +15,12 @@ require_once __DIR__ . '/config.php';
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    $stmt = $conn->prepare('SELECT id, username, password FROM data WHERE email = ?');
-    $stmt->execute([$email]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    $member=c5_member_login($conn,$email,$password);
 
-    if ($row && password_verify($password, $row['password'])) {
+    if ($member) {
       session_regenerate_id(true);
-      $_SESSION['user_id'] = $row[ 'id'];
-      $_SESSION['username'] = $row[ 'username'];
+      $_SESSION['user_id'] = $member[ 'id'];
+      $_SESSION['username'] = $member[ 'username'];
       header('Location: home.php');
       exit;
     } 
