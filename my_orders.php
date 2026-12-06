@@ -20,6 +20,7 @@ $orders=$stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+<?php include 'header/header.php'; ?>
 
 <main style="max-width:900px;margin:1px auto;padding:0 20px;">
     <h1>My Orders</h1>
