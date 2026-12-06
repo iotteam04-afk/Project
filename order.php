@@ -17,6 +17,10 @@ if($order){
     $stmt->execute([$order['id']]);
     $items=$stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+$computed_total=0;
+foreach($items as $it){
+    $computed_total += $it['price'] * $it['quantity'];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -39,7 +43,7 @@ if($order){
     <h1>Order #<?=e($order['id'])?></h1>
     <p>Name: <?=e($order['name']) ?></p>
     <p>Address: <?=e($order['address']) ?></p>
-    <p>Name: <?=e($order['payment_status']) ?></p>
+    <p>Status: <?=e($order['payment_status']) ?></p>
 
     <table border="1" cellpadding="10" cellspacing="0" style="width:100%;border-collapse:collapse;margin-top:20px;">
             <tr><th>Product</th><th>Quantity</th><th>Price</th></tr>
@@ -51,7 +55,7 @@ if($order){
                 </tr>
             <?php endforeach; ?>
     </table>
-    <p style="font-weight:bold;margin-top:10px;">Total: &#8377;<?=e($order['total_price']) ?></p>
+    <p style="font-weight:bold;margin-top:10px;">Total: &#8377;<?=e($computed_total) ?></p>
 
     <?php
     if((string)$order['user_id']!==(string)$user_id):?>
