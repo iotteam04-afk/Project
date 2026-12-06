@@ -23,7 +23,7 @@ $account=$stmt->fetch(PDO::FETCH_ASSOC);
 </head>
 <body>
 <?php include 'header/header.php'; ?>
-<main style="max-width:700px;margin:40px auto;padding:0 20px;">
+<main style="max-width:100px;margin:0px auto;padding:0 20px;">
     <h1>My Account</h1>
 
     <?php if(!$account): ?>

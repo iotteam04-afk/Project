@@ -7,9 +7,9 @@ if(!isset($_SESSION['user_id'])){
     exit;
 }
 $user_id=$_SESSION['user_id'];
-$stmt=$conn->prepare('SELECT id,total_products,total_price,payment_status FROM `order` WHERE user_id=? ORDER BY id DESC');
+$stmt=$conn->prepare("SELECT id,total_products,total_price,payment_status FROM `order` WHERE user_id=? ORDER BY id DESC");
 $stmt->execute([$user_id]);
-$orders=$stmt->fetch(PDO::FETCH_ASSOC);
+$orders=$stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -20,14 +20,14 @@ $orders=$stmt->fetch(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<?php include 'header/header.php'; ?>
-<main style="max-width:900px;margin:40px auto;padding:0 20px;">
+
+<main style="max-width:900px;margin:1px auto;padding:0 20px;">
     <h1>My Orders</h1>
     <?php if(!$orders): ?>
         <p>You have no orders yet.</p>
     <?php else: ?>
         <table border="1" cellpadding="10" cellspacing="0" style="width:100%;border-collapse:collapse;">
-            <tr><th>Order</th></th>Items</th><th>Status</th></tr>
+            <tr><th>Order</th><th>Items</th><th>Total</th><th>Status</th></tr>
             <?php foreach ($orders as $o): ?>
                 <tr>
                     <td><a href="order.php?id=<?= e($o['id']) ?>">#<?= e($o['id']) ?></a></td>
