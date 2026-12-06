@@ -64,7 +64,7 @@ if (isset($_SESSION['user_id'])) {
   <div>
     <h3 id="welcome">WELCOME TO sHeights</h3>
     <h2>
-      <marquee> <i>GLADE TO SEE YOU HERE!! </i> </marquee>
+      <marquee> <i>GLAD TO SEE YOU HERE!! </i> </marquee>
     </h2>
     <h4>Find YOUR Sound for Music. </h4>
   </div>
