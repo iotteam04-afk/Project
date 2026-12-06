@@ -6,8 +6,8 @@ if(!isset($_SESSION['user_id'])){
     header('Location:member_login.php');
     exit;
 }
-$user_id=$_SESSION['user_id=?'];
-$stmt=$conn->prepare("SELECT id,total_products,total_price,payment_status FROM 'order' WHERE user_id=? ORDER BY id DESC");
+$user_id=$_SESSION['user_id'];
+$stmt=$conn->prepare('SELECT id,total_products,total_price,payment_status FROM `order` WHERE user_id=? ORDER BY id DESC');
 $stmt->execute([$user_id]);
 $orders=$stmt->fetch(PDO::FETCH_ASSOC);
 ?>
